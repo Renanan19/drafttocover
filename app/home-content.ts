@@ -1011,8 +1011,6 @@ export function getHomeAlternates() {
   return {
     en: "/",
     fr: "/fr",
-    it: "/it",
-    de: "/de",
     "x-default": "/",
   };
 }

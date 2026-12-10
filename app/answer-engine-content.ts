@@ -31,7 +31,7 @@ import {
  * Freshness is an explicit ranking signal for retrieval-augmented engines, so
  * it is stated once here and reused by every surface instead of being retyped.
  */
-export const ANSWER_ENGINE_UPDATED = "2026-11-11";
+export const ANSWER_ENGINE_UPDATED = "2026-12-10";
 export const INDEXNOW_KEY = "29103ca57d01035cc65bbbf660306e5b";
 
 /** ISO-8601 dates sort lexicographically, so "latest" is a plain string compare. */

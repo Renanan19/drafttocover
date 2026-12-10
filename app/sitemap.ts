@@ -4,8 +4,8 @@ import {
   getBlogIndexAlternates,
   getPostAlternates,
   indexedBlogLocales,
+  indexedLocales,
   indexedPostLocales,
-  locales,
   posts,
   postUrl,
   SITE_URL,
@@ -48,16 +48,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const homeAlternates = absoluteAlternates(getHomeAlternates());
 
-  const playbookAlternates = absoluteAlternates(
-    Object.fromEntries(locales.map((locale) => [locale, playbookPath(locale)])),
-  );
+  const playbookAlternates = absoluteAlternates({
+    ...Object.fromEntries(indexedLocales.map((locale) => [locale, playbookPath(locale)])),
+    "x-default": playbookPath("en"),
+  });
 
-  const partnersAlternates = absoluteAlternates(
-    Object.fromEntries(locales.map((locale) => [locale, partnersPath(locale)])),
-  );
+  const partnersAlternates = absoluteAlternates({
+    ...Object.fromEntries(indexedLocales.map((locale) => [locale, partnersPath(locale)])),
+    "x-default": partnersPath("en"),
+  });
 
   return [
-    ...locales.map((locale) => ({
+    ...indexedLocales.map((locale) => ({
       url: homeUrl(locale),
       lastModified: new Date(LATEST_CONTENT_UPDATE),
       changeFrequency: "monthly" as const,
@@ -79,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...solutionPages.flatMap((page) => {
       const alternates = absoluteAlternates(getSolutionAlternates(page));
 
-      return locales.map((locale) => ({
+      return indexedLocales.map((locale) => ({
         url: solutionUrl(locale, page),
         lastModified: new Date(page.updated),
         changeFrequency: "weekly" as const,
@@ -91,7 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     // The lead magnet: fully readable, so it earns its own ranking rather than
     // sitting behind the email form it asks for.
-    ...locales.map((locale) => ({
+    ...indexedLocales.map((locale) => ({
       url: `${SITE_URL}${playbookPath(locale)}`,
       lastModified: new Date("2026-07-26"),
       changeFrequency: "monthly" as const,
@@ -100,7 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // Affiliates and creators are a distribution channel, so the page has to be
     // findable by them rather than only linked from the footer.
-    ...locales.map((locale) => ({
+    ...indexedLocales.map((locale) => ({
       url: `${SITE_URL}${partnersPath(locale)}`,
       lastModified: new Date("2026-07-26"),
       changeFrequency: "monthly" as const,

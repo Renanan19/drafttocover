@@ -25,9 +25,9 @@ export type HeroBriefCopy = {
  */
 const SIGNUP_ACTION = `${APP_URL}/signup`;
 
-/** "h1-control" (h1main) or "h1-sample" (h1test), as assigned before paint. */
+/** Attribution tag for the hero headline (single stable H1 for SEO). */
 function headlineVariant(): string {
-  return document.documentElement.getAttribute("data-hv") === "b" ? "h1-sample" : "h1-control";
+  return "h1-control";
 }
 const MAX_LENGTH = 500;
 

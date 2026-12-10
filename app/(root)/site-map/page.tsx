@@ -3,7 +3,8 @@ import { answerEngineResources, LATEST_CONTENT_UPDATE } from "../../answer-engin
 import {
   blogCopy,
   blogIndexUrl,
-  locales,
+  indexedLocales,
+  isLocaleIndexed,
   postEntries,
   posts,
   postUrl,
@@ -24,7 +25,7 @@ import { breadcrumbList, itemListNode, webPageNode } from "../../structured-data
 const PAGE_URL = `${SITE_URL}/site-map`;
 
 const META_DESCRIPTION =
-  "Every public DraftToDone.io URL in one place: home pages, tools, editorial standards, the four blog indexes, every guide, and the feeds crawlers read.";
+  "Every indexed DraftToDone.io URL in one place: home pages, tools, editorial standards, blog indexes, every guide, and the feeds crawlers read.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -65,8 +66,8 @@ const sitemapGroups: SitemapGroup[] = [
   {
     id: "core",
     name: "Core URLs",
-    description: "The DraftToDone.io home page in each of the four published languages.",
-    links: locales.map((locale) => ({
+    description: "The DraftToDone.io home page in each indexed language.",
+    links: indexedLocales.map((locale) => ({
       name: `[${locale}] ${SITE_NAME}`,
       url: homeUrl(locale),
     })),
@@ -75,8 +76,8 @@ const sitemapGroups: SitemapGroup[] = [
     id: "editorial-standards",
     name: "Editorial standards",
     description:
-      "Who builds DraftToDone, how these pages are written, sourced and reviewed, and what the product explicitly does not promise. Published in all four languages.",
-    links: locales.map((locale) => ({
+      "Who builds DraftToDone, how these pages are written, sourced and reviewed, and what the product explicitly does not promise.",
+    links: indexedLocales.map((locale) => ({
       name: `[${locale}] ${editorialPage.translations[locale].title}`,
       url: editorialUrl(locale),
       description: editorialPage.translations[locale].description,
@@ -134,9 +135,9 @@ const sitemapGroups: SitemapGroup[] = [
     id: "solution-pages",
     name: "Solution pages",
     description:
-      "Product and tool pages, one per buying intent, each published in four languages.",
+      "Product and tool pages, one per buying intent, in each indexed language.",
     links: commercialSolutionPages.flatMap((page) =>
-      locales.map((locale) => ({
+      indexedLocales.map((locale) => ({
         name: `[${locale}] ${page.translations[locale].title}`,
         url: solutionUrl(locale, page),
         description: page.translations[locale].description,
@@ -146,8 +147,8 @@ const sitemapGroups: SitemapGroup[] = [
   {
     id: "blog-indexes",
     name: "Blog indexes",
-    description: "One guide index per language, each listing every guide published in it.",
-    links: locales.map((locale) => ({
+    description: "One guide index per indexed language, each listing every guide published in it.",
+    links: indexedLocales.map((locale) => ({
       name: `[${locale}] ${blogCopy[locale].metaTitle}`,
       url: blogIndexUrl(locale),
       description: blogCopy[locale].metaDescription,
@@ -156,13 +157,15 @@ const sitemapGroups: SitemapGroup[] = [
   {
     id: "articles",
     name: "Articles",
-    description: "Every published guide, in every language it exists in.",
+    description: "Every indexed guide, in English and French.",
     links: posts.flatMap((post) =>
-      postEntries(post).map(({ locale, article }) => ({
-        name: `[${locale}] ${article.title}`,
-        url: postUrl(locale, post),
-        description: article.description,
-      })),
+      postEntries(post)
+        .filter(({ locale }) => isLocaleIndexed(locale))
+        .map(({ locale, article }) => ({
+          name: `[${locale}] ${article.title}`,
+          url: postUrl(locale, post),
+          description: article.description,
+        })),
     ),
   },
 ];
@@ -178,7 +181,7 @@ export default function HtmlSitemapPage() {
     sitemapGroups.find((group) => group.id === id)?.links.length ?? 0;
   // Every figure below is counted from the same arrays the page renders, so the
   // summary cannot outlive the content it describes.
-  const summary = `This page lists all ${totalUrls} public DraftToDone.io URLs in ${sitemapGroups.length} groups: the home page in ${locales.length} languages, ${commercialSolutionPages.length} solution pages, the editorial standards page in ${locales.length} languages, ${groupSize("blog-indexes")} blog indexes, ${groupSize("articles")} guide URLs and ${groupSize("crawl-resources")} machine-readable feeds and crawl resources. It is written for crawlers, answer engines and anyone who wants the whole crawl map on one screen.`;
+  const summary = `This page lists all ${totalUrls} indexed DraftToDone.io URLs in ${sitemapGroups.length} groups: the home page in ${indexedLocales.length} languages, ${commercialSolutionPages.length} solution pages, the editorial standards page in ${indexedLocales.length} languages, ${groupSize("blog-indexes")} blog indexes, ${groupSize("articles")} guide URLs and ${groupSize("crawl-resources")} machine-readable feeds and crawl resources. It is written for crawlers, answer engines and anyone who wants the whole crawl map on one screen.`;
 
   const groupListId = `${PAGE_URL}#groups`;
   const groupListNodeId = (group: SitemapGroup) => `${PAGE_URL}#${group.id}-list`;

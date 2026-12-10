@@ -26,8 +26,8 @@ export const FOUNDER_ID = `${SITE_URL}/#founder`;
 export const LOGO_ID = `${SITE_URL}/#logo`;
 
 /** Prices are reviewed on this date; offers stay valid for a year after it. */
-export const PRICE_REVIEWED = "2026-07-24";
-export const PRICE_VALID_UNTIL = "2027-07-24";
+export const PRICE_REVIEWED = "2026-11-24";
+export const PRICE_VALID_UNTIL = "2027-11-24";
 
 export const PRICE_CURRENCY = "EUR";
 // The lead offer: a single book, bought outright, no subscription.

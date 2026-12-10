@@ -310,19 +310,25 @@ export function postUrl(locale: Locale, post: BlogPost) {
 }
 
 /**
- * Blog locales offered to search engines.
+ * Locales offered to search engines.
  *
- * The Italian and German guides are translations of the same articles. Since
- * the August 2026 spam update the domain is indexed but demoted, and a batch of
- * translated guides is the scaled-content pattern that update targets. They
- * stay online for readers and linked from the Italian and German pages, but
- * they carry `noindex, follow`, leave the sitemap and leave the hreflang
- * clusters (2026-11-11). To offer one again, add its locale here.
+ * Since the August 2026 spam update the domain is indexed but demoted, and a
+ * multi-language set of translated pages is the scaled-content pattern that
+ * update targets. Italian and German pages stay online for visitors, but they
+ * carry `noindex, follow`, leave the sitemap, and leave hreflang clusters so
+ * search engines only evaluate the core EN + FR surface. Add a locale back
+ * here to re-index it.
  */
-export const indexedBlogLocales: readonly Locale[] = ["en", "fr"];
+export const indexedLocales: readonly Locale[] = ["en", "fr"];
+
+export function isLocaleIndexed(locale: Locale) {
+  return indexedLocales.includes(locale);
+}
+
+export const indexedBlogLocales: readonly Locale[] = indexedLocales;
 
 export function isBlogLocaleIndexed(locale: Locale) {
-  return indexedBlogLocales.includes(locale);
+  return isLocaleIndexed(locale);
 }
 
 export function indexedPostLocales(post: BlogPost): Locale[] {

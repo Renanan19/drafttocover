@@ -2579,8 +2579,6 @@ export function getSolutionAlternates(page: SolutionPage) {
   return {
     en: solutionPath("en", page),
     fr: solutionPath("fr", page),
-    it: solutionPath("it", page),
-    de: solutionPath("de", page),
     "x-default": solutionPath("en", page),
   };
 }

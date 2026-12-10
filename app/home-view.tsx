@@ -28,6 +28,7 @@ import {
   speakableSpec,
   webPageNode,
 } from "./structured-data";
+import { productJsonLd } from "./site-layout";
 
 /* -------------------------------------------------------------------------- */
 /*  Logo                                                                      */
@@ -422,6 +423,7 @@ export function HomeView({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
       inLanguage: locale,
       itemListElement: aggregateOffer().offers,
     },
+    ...productJsonLd,
   ];
 
   const blogPath = `/${locale}/blog`;
@@ -476,14 +478,8 @@ export function HomeView({ copy, locale }: { copy: HomeCopy; locale: Locale }) {
                 style={{ animationDelay: "80ms" }}
                 className="reveal-load mx-auto max-w-[20rem] text-balance font-display text-[2.05rem] font-medium leading-[1.05] tracking-[-0.005em] text-ink sm:max-w-2xl sm:text-5xl sm:tracking-[-0.02em] lg:mx-0 lg:text-[3.3rem]"
               >
-                {/* Ogilvy's split test: two promises, one per visitor (see the
-                    head script in site-layout.tsx). No-JS and crawlers get the control. */}
-                <span className="hv-a">
-                  {t.hero.h1main} <em className="italic text-mint-deep">{t.hero.h1accent}</em>
-                </span>
-                <span className="hv-b">
-                  {t.hero.h1test.main} <em className="italic text-mint-deep">{t.hero.h1test.accent}</em>
-                </span>
+                {t.hero.h1main}{" "}
+                <em className="italic text-mint-deep">{t.hero.h1accent}</em>
               </h1>
 
               <p

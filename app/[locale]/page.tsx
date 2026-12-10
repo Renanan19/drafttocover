@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isLocale, locales, SITE_NAME, SITE_URL, type Locale } from "@/app/blog-content";
+import { isLocale, isLocaleIndexed, locales, SITE_NAME, SITE_URL, type Locale } from "@/app/blog-content";
 import { getHomeAlternates, homeCopy, homePath, homeUrl } from "@/app/home-content";
 import { HomeView } from "@/app/home-view";
 import { homeMarkdownPath, markdownLocales, type MarkdownLocale } from "@/app/home-markdown";
@@ -33,9 +33,10 @@ export async function generateMetadata({ params }: LocaleHomeProps): Promise<Met
     metadataBase: new URL(SITE_URL),
     title: metadataTitle,
     description: metadataDescription,
+    ...(isLocaleIndexed(locale) ? {} : { robots: { index: false, follow: true } }),
     alternates: {
       canonical: homePath(locale),
-      languages: getHomeAlternates(),
+      ...(isLocaleIndexed(locale) ? { languages: getHomeAlternates() } : {}),
       ...((markdownLocales as readonly string[]).includes(locale)
         ? { types: { "text/markdown": homeMarkdownPath(locale as MarkdownLocale) } }
         : {}),

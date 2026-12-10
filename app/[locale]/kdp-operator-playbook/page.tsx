@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { ArrowRight, AlertTriangle, Check } from "lucide-react";
 import {
   blogCopy,
+  indexedLocales,
   isLocale,
+  isLocaleIndexed,
   locales,
   postPath,
   posts,
@@ -55,9 +57,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     metadataBase: new URL(SITE_URL),
     title,
     description,
+    ...(isLocaleIndexed(locale) ? {} : { robots: { index: false, follow: true } }),
     alternates: {
       canonical: playbookPath(locale),
-      languages: Object.fromEntries(locales.map((item) => [item, playbookPath(item)])),
+      ...(isLocaleIndexed(locale)
+        ? {
+            languages: {
+              ...Object.fromEntries(indexedLocales.map((item) => [item, playbookPath(item)])),
+              "x-default": playbookPath("en"),
+            },
+          }
+        : {}),
     },
     openGraph: {
       title,

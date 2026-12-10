@@ -130,7 +130,15 @@ const siteJsonLd = [
     publishingPrinciples: editorialUrl("en"),
     termsOfService: LEGAL_URLS.terms,
     slogan: "One idea in, a complete KDP book out.",
-    sameAs: [GITHUB_REPO_URL, APP_URL],
+    sameAs: [
+      GITHUB_REPO_URL,
+      APP_URL,
+      "https://www.producthunt.com/products/drafttodone",
+      "https://trustmrr.com/startup/drafttodone-io",
+      "https://medium.com/@drafttodone",
+      "https://www.uneed.best/tool/drafttodone",
+      "https://useneedle.net/directory/drafttodone",
+    ],
     knowsAbout: [
       "Amazon Kindle Direct Publishing",
       "AI book generation",
@@ -176,7 +184,7 @@ const siteJsonLd = [
     "@id": WEBSITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    inLanguage: ["en", "fr", "it", "de"],
+    inLanguage: ["en", "fr"],
     dateModified: PRICE_REVIEWED,
     publisher: {
       "@id": ORGANIZATION_ID,
@@ -209,14 +217,20 @@ const siteJsonLd = [
       target: [
         `${SITE_URL}/en/blog`,
         `${SITE_URL}/fr/blog`,
-        `${SITE_URL}/it/blog`,
-        `${SITE_URL}/de/blog`,
         answerEngineResources.llms,
         answerEngineResources.llmsFull,
         answerEngineResources.answerEngine,
       ],
     },
   },
+];
+
+/**
+ * Product-level JSON-LD (SoftwareApplication + agent Service). Emitted on the
+ * home pages instead of every blog article and sitemap, so informational pages
+ * don't carry duplicate product/offer markup.
+ */
+export const productJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -237,7 +251,7 @@ const siteJsonLd = [
     },
     mainEntityOfPage: SITE_URL,
     isAccessibleForFree: false,
-    inLanguage: ["en", "fr", "it", "de"],
+    inLanguage: ["en", "fr"],
     availableLanguage: ["English", "French", "Italian", "German"],
     applicationSuite: "DraftToDone",
     softwareRequirements: "Modern web browser",
@@ -310,18 +324,6 @@ export function SiteDocument({
 }) {
   return (
     <html lang={lang} className={`${newsreader.variable} ${hanken.variable}`}>
-      <head>
-        {/* Headline split test (home hero). Runs before first paint so no
-            visitor ever sees the headline swap. The assignment sticks per
-            browser, and the hero form sends it as utm_content, which the app's
-            signup attribution stores: Ogilvy's two-promise test, counted in
-            signups. Storage blocked → the control, never an error. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var k="dtd_hv",v=localStorage.getItem(k);if(v!=="a"&&v!=="b"){v=Math.random()<0.5?"a":"b";localStorage.setItem(k,v)}document.documentElement.setAttribute("data-hv",v)}catch(e){}`,
-          }}
-        />
-      </head>
       <body>
         {/* No-JS fallback: reveal-up elements must stay visible without the observer */}
         <noscript>

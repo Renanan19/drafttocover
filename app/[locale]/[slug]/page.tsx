@@ -6,6 +6,7 @@ import {
   blogIndexPath,
   getPostTranslation,
   isLocale,
+  isLocaleIndexed,
   locales,
   postLocales,
   postPath,
@@ -86,9 +87,10 @@ export async function generateMetadata({ params }: SolutionPageProps): Promise<M
     title: metadataTitle,
     description: metadataDescription,
     keywords: solution.keywords,
+    ...(isLocaleIndexed(locale) ? {} : { robots: { index: false, follow: true } }),
     alternates: {
       canonical: solutionPath(locale, page),
-      languages: getSolutionAlternates(page),
+      ...(isLocaleIndexed(locale) ? { languages: getSolutionAlternates(page) } : {}),
     },
     openGraph: {
       title: metadataTitle,
